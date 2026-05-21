@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MAXCOC</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial;
+    background:#f1f5f9;
+    color:#111827;
+}
+
+/* MENU */
+
+nav{
+    background:#0f172a;
+    padding:20px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+nav ul{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    list-style:none;
+}
+
+nav ul li{
+    margin:10px 15px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:17px;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#38bdf8;
+}
+
+/* PORTADA */
+
+header{
+    height:100vh;
+    background:url("https://picsum.photos/1600/900") center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    color:white;
+}
+
+header h1{
+    font-size:90px;
+    background:rgba(0,0,0,0.5);
+    padding:20px;
+    border-radius:15px;
+}
+
+header p{
+    margin-top:20px;
+    font-size:28px;
+    background:rgba(0,0,0,0.5);
+    padding:10px;
+    border-radius:10px;
+}
+
+header button{
+    margin-top:30px;
+    padding:15px 30px;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+}
+
+/* SECCIONES */
+
+section{
+    padding:80px 50px;
+}
+
+.titulo{
+    text-align:center;
+    font-size:45px;
+    margin-bottom:50px;
+}
+
+/* TARJETAS */
+
+.contenedor{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.tarjeta{
+    width:320px;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 0 10px gray;
+    transition:0.3s;
+}
+
+.tarjeta:hover{
+    transform:scale(1.05);
+}
+
+.tarjeta img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.tarjeta h2{
+    padding:15px;
+}
+
+.tarjeta p{
+    padding:0 15px 20px;
+}
+
+.tarjeta button{
+    margin:15px;
+    padding:10px 20px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* ESTADISTICAS */
+
+.estadisticas{
+    background:#0f172a;
+    color:white;
+    display:flex;
+    justify-content:center;
+    gap:80px;
+    text-align:center;
+    flex-wrap:wrap;
+}
+
+.numero{
+    font-size:60px;
+}
+
+/* GALERIA */
+
+.galeria{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.galeria img{
+    width:100%;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.galeria img:hover{
+    transform:scale(1.03);
+}
+
+/* VIDEO */
+
+.video{
+    text-align:center;
+}
+
+.video video{
+    width:80%;
+    border-radius:15px;
+}
+
+/* TABLA */
+
+table{
+    width:90%;
+    margin:auto;
+    border-collapse:collapse;
+    background:white;
+}
+
+table th,
+table td{
+    border:1px solid gray;
+    padding:15px;
+    text-align:center;
+}
+
+table th{
+    background:#2563eb;
+    color:white;
+}
+
+/* TESTIMONIOS */
+
+.testimonios{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.testimonio{
+    background:white;
+    width:300px;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 10px gray;
+}
+
+/* FAQ */
+
+details{
+    background:white;
+    margin:15px auto;
+    width:80%;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 5px gray;
+}
+
+/* CONTACTO */
+
+.contacto{
+    background:white;
+    width:450px;
+    margin:auto;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 10px gray;
+}
+
+.contacto input,
+.contacto textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+}
+
+.contacto button{
+    width:100%;
+    padding:12px;
+    background:#22c55e;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* REDES */
+
+.redes{
+    text-align:center;
+}
+
+.redes img{
+    width:60px;
+    margin:15px;
+}
+
+/* NOSOTROS */
+
+.nosotros{
+    display:flex;
+    gap:40px;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.nosotros img{
+    width:450px;
+    border-radius:20px;
+}
+
+.nosotros div{
+    flex:1;
+}
+
+/* EQUIPO */
+
+.equipo{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.miembro{
+    background:white;
+    width:280px;
+    text-align:center;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 0 10px gray;
+}
+
+.miembro img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:15px;
+}
+
+/* BARRAS */
+
+.habilidad{
+    margin:20px auto;
+    width:80%;
+}
+
+.barra{
+    background:#cbd5e1;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progreso{
+    background:#2563eb;
+    color:white;
+    padding:10px;
+}
+
+/* BLOG */
+
+.blogs{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.blog{
+    width:350px;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 0 10px gray;
+}
+
+.blog img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.blog h2{
+    padding:15px;
+}
+
+.blog p{
+    padding:0 15px 20px;
+}
+
+/* CLIENTES */
+
+.clientes{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.clientes img{
+    width:120px;
+    transition:0.3s;
+}
+
+.clientes img:hover{
+    transform:scale(1.1);
+}
+
+/* PORTAFOLIO */
+
+.portafolio{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.proyecto{
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+}
+
+.proyecto img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.overlay{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    transition:0.3s;
+}
+
+.proyecto:hover .overlay{
+    opacity:1;
+}
+
+/* NEWSLETTER */
+
+.newsletter{
+    background:#1e293b;
+    color:white;
+    text-align:center;
+    padding:60px;
+}
+
+.newsletter input{
+    padding:15px;
+    width:300px;
+    border:none;
+    border-radius:10px;
+}
+
+.newsletter button{
+    padding:15px 25px;
+    border:none;
+    border-radius:10px;
+    background:#38bdf8;
+    color:white;
+    cursor:pointer;
+}
+
+/* TIENDA */
+
+.productos{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.producto{
+    background:white;
+    width:300px;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 0 10px gray;
+    text-align:center;
+}
+
+.producto img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.producto h2{
+    margin:15px 0;
+}
+
+.producto button{
+    margin:20px;
+    padding:12px 20px;
+    background:#22c55e;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* CONTADOR */
+
+.contador{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:80px;
+}
+
+.reloj{
+    font-size:70px;
+    margin-top:20px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:40px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+header h1{
+    font-size:50px;
+}
+
+header p{
+    font-size:20px;
+}
+
+.video video{
+    width:100%;
+}
+
+.contacto{
+    width:100%;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- MENU -->
+
+<nav>
+
+<ul>
+
+<li><a href="#inicio">Inicio</a></li>
+
+<li><a href="#servicios">Servicios</a></li>
+
+<li><a href="#nosotros">Nosotros</a></li>
+
+<li><a href="#equipo">Equipo</a></li>
+
+<li><a href="#habilidades">Habilidades</a></li>
+
+<li><a href="#estadisticas">Estadísticas</a></li>
+
+<li><a href="#galeria">Galería</a></li>
+
+<li><a href="#video">Video</a></li>
+
+<li><a href="#tabla">Planes</a></li>
+
+<li><a href="#blog">Blog</a></li>
+
+<li><a href="#clientes">Clientes</a></li>
+
+<li><a href="#portafolio">Portafolio</a></li>
+
+<li><a href="#faq">FAQ</a></li>
+
+<li><a href="#contacto">Contacto</a></li>
+
+<li><a href="#newsletter">Newsletter</a></li>
+
+<li><a href="#tienda">Tienda</a></li>
+
+<li><a href="#contador">Evento</a></li>
+
+</ul>
+
+</nav>
+
+<!-- PORTADA -->
+
+<header id="inicio">
+
+<h1>MAXCOC</h1>
+
+<p>
+Tecnología, Programación y Diseño Web
+</p>
+
+<button id="explorar">
+Explorar
+</button>
+
+</header>
+
+<!-- SERVICIOS -->
+
+<section id="servicios">
+
+<h1 class="titulo">
+Servicios
+</h1>
+
+<div class="contenedor">
+
+<div class="tarjeta">
+
+<img src="https://picsum.photos/300/200">
+
+<h2>Diseño Web</h2>
+
+<p>
+Creamos páginas modernas y profesionales.
+</p>
+
+<button>
+Ver más
+</button>
+
+</div>
+
+<div class="tarjeta">
+
+<img src="https://picsum.photos/301/200">
+
+<h2>Programación</h2>
+
+<p>
+Desarrollo de sistemas y aplicaciones.
+</p>
+
+<button>
+Ver más
+</button>
+
+</div>
+
+<div class="tarjeta">
+
+<img src="https://picsum.photos/302/200">
+
+<h2>Ciberseguridad</h2>
+
+<p>
+Protección y seguridad informática.
+</p>
+
+<button>
+Ver más
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- NOSOTROS -->
+
+<section id="nosotros">
+
+<h1 class="titulo">
+Sobre Nosotros
+</h1>
+
+<div class="nosotros">
+
+<img src="https://picsum.photos/600/400">
+
+<div>
+
+<h2>
+MAXCOC Company
+</h2>
+
+<br>
+
+<p>
+Somos una empresa enfocada en desarrollo web,
+programación, diseño gráfico y ciberseguridad.
+Trabajamos con tecnologías modernas y soluciones
+innovadoras.
+</p>
+
+<br>
+
+<p>
+Creamos experiencias digitales modernas y seguras.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- EQUIPO -->
+
+<section id="equipo">
+
+<h1 class="titulo">
+Nuestro Equipo
+</h1>
+
+<div class="equipo">
+
+<div class="miembro">
+
+<img src="https://picsum.photos/200">
+
+<h2>Alex</h2>
+
+<p>Diseñador Web</p>
+
+</div>
+
+<div class="miembro">
+
+<img src="https://picsum.photos/201">
+
+<h2>Sofía</h2>
+
+<p>Programadora</p>
+
+</div>
+
+<div class="miembro">
+
+<img src="https://picsum.photos/202">
+
+<h2>Daniel</h2>
+
+<p>Ciberseguridad</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- HABILIDADES -->
+
+<section id="habilidades">
+
+<h1 class="titulo">
+Habilidades
+</h1>
+
+<div class="habilidad">
+
+<h3>HTML</h3>
+
+<div class="barra">
+<div class="progreso" style="width:95%">
+95%
+</div>
+</div>
+
+</div>
+
+<div class="habilidad">
+
+<h3>CSS</h3>
+
+<div class="barra">
+<div class="progreso" style="width:90%">
+90%
+</div>
+</div>
+
+</div>
+
+<div class="habilidad">
+
+<h3>JavaScript</h3>
+
+<div class="barra">
+<div class="progreso" style="width:85%">
+85%
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- ESTADISTICAS -->
+
+<section class="estadisticas" id="estadisticas">
+
+<div>
+
+<h1 class="numero">500+</h1>
+
+<p>Clientes</p>
+
+</div>
+
+<div>
+
+<h1 class="numero">1200+</h1>
+
+<p>Proyectos</p>
+
+</div>
+
+<div>
+
+<h1 class="numero">24/7</h1>
+
+<p>Soporte</p>
+
+</div>
+
+</section>
+
+<!-- GALERIA -->
+
+<section id="galeria">
+
+<h1 class="titulo">
+Galería
+</h1>
+
+<div class="galeria">
+
+<img src="https://picsum.photos/400/300">
+<img src="https://picsum.photos/401/300">
+<img src="https://picsum.photos/402/300">
+<img src="https://picsum.photos/403/300">
+<img src="https://picsum.photos/404/300">
+<img src="https://picsum.photos/405/300">
+
+</div>
+
+</section>
+
+<!-- VIDEO -->
+
+<section id="video">
+
+<h1 class="titulo">
+Video
+</h1>
+
+<div class="video">
+
+<video controls>
+
+<source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+
+</video>
+
+</div>
+
+</section>
+
+<!-- TABLA -->
+
+<section id="tabla">
+
+<h1 class="titulo">
+Planes
+</h1>
+
+<table>
+
+<tr>
+
+<th>Plan</th>
+
+<th>Precio</th>
+
+<th>Beneficios</th>
+
+</tr>
+
+<tr>
+
+<td>Básico</td>
+
+<td>$10</td>
+
+<td>Diseño simple</td>
+
+</tr>
+
+<tr>
+
+<td>Premium</td>
+
+<td>$30</td>
+
+<td>Diseño avanzado + soporte</td>
+
+</tr>
+
+<tr>
+
+<td>Empresarial</td>
+
+<td>$60</td>
+
+<td>Sitio completo + seguridad</td>
+
+</tr>
+
+</table>
+
+</section>
+
+<!-- BLOG -->
+
+<section id="blog">
+
+<h1 class="titulo">
+Últimos Artículos
+</h1>
+
+<div class="blogs">
+
+<div class="blog">
+
+<img src="https://picsum.photos/500/300">
+
+<h2>
+Cómo crear una página web
+</h2>
+
+<p>
+Aprende HTML, CSS y JavaScript paso a paso.
+</p>
+
+</div>
+
+<div class="blog">
+
+<img src="https://picsum.photos/501/300">
+
+<h2>
+Ciberseguridad moderna
+</h2>
+
+<p>
+Protege tus sistemas y aplicaciones.
+</p>
+
+</div>
+
+<div class="blog">
+
+<img src="https://picsum.photos/502/300">
+
+<h2>
+Diseño Responsive
+</h2>
+
+<p>
+Páginas adaptables a celulares y tablets.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CLIENTES -->
+
+<section id="clientes">
+
+<h1 class="titulo">
+Clientes
+</h1>
+
+<div class="clientes">
+
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968672.png">
+
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968705.png">
+
+<img src="https://cdn-icons-png.flaticon.com/512/5969/5969020.png">
+
+<img src="https://cdn-icons-png.flaticon.com/512/732/732228.png">
+
+</div>
+
+</section>
+
+<!-- PORTAFOLIO -->
+
+<section id="portafolio">
+
+<h1 class="titulo">
+Portafolio
+</h1>
+
+<div class="portafolio">
+
+<div class="proyecto">
+
+<img src="https://picsum.photos/600/500">
+
+<div class="overlay">
+
+<h2>Sistema Web</h2>
+
+</div>
+
+</div>
+
+<div class="proyecto">
+
+<img src="https://picsum.photos/601/500">
+
+<div class="overlay">
+
+<h2>Aplicación Móvil</h2>
+
+</div>
+
+</div>
+
+<div class="proyecto">
+
+<img src="https://picsum.photos/602/500">
+
+<div class="overlay">
+
+<h2>Tienda Online</h2>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TESTIMONIOS -->
+
+<section id="testimonios">
+
+<h1 class="titulo">
+Testimonios
+</h1>
+
+<div class="testimonios">
+
+<div class="testimonio">
+
+<h2>Carlos</h2>
+
+<p>
+Excelente experiencia y gran diseño.
+</p>
+
+</div>
+
+<div class="testimonio">
+
+<h2>María</h2>
+
+<p>
+Muy buena atención y programación.
+</p>
+
+</div>
+
+<div class="testimonio">
+
+<h2>José</h2>
+
+<p>
+Aprendí mucho sobre desarrollo web.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FAQ -->
+
+<section id="faq">
+
+<h1 class="titulo">
+Preguntas Frecuentes
+</h1>
+
+<details>
+
+<summary>
+¿Qué servicios ofrece MAXCOC?
+</summary>
+
+<p>
+Diseño web, programación y ciberseguridad.
+</p>
+
+</details>
+
+<details>
+
+<summary>
+¿Las páginas son responsivas?
+</summary>
+
+<p>
+Sí, funcionan en celulares y computadoras.
+</p>
+
+</details>
+
+<details>
+
+<summary>
+¿Se puede agregar base de datos?
+</summary>
+
+<p>
+Sí, usando PHP y MySQL.
+</p>
+
+</details>
+
+</section>
+
+<!-- CONTACTO -->
+
+<section id="contacto">
+
+<h1 class="titulo">
+Contacto
+</h1>
+
+<div class="contacto">
+
+<input type="text" placeholder="Nombre">
+
+<input type="email" placeholder="Correo">
+
+<textarea rows="5" placeholder="Mensaje"></textarea>
+
+<button>
+Enviar
+</button>
+
+</div>
+
+</section>
+
+<!-- NEWSLETTER -->
+
+<section id="newsletter" class="newsletter">
+
+<h1>
+Suscríbete
+</h1>
+
+<br>
+
+<p>
+Recibe noticias y novedades de tecnología.
+</p>
+
+<br>
+
+<input type="email" placeholder="Tu correo">
+
+<button>
+Suscribirme
+</button>
+
+</section>
+
+<!-- TIENDA -->
+
+<section id="tienda">
+
+<h1 class="titulo">
+Tienda
+</h1>
+
+<div class="productos">
+
+<div class="producto">
+
+<img src="https://picsum.photos/300/300">
+
+<h2>Curso HTML</h2>
+
+<p>$15</p>
+
+<button>
+Comprar
+</button>
+
+</div>
+
+<div class="producto">
+
+<img src="https://picsum.photos/301/300">
+
+<h2>Curso CSS</h2>
+
+<p>$20</p>
+
+<button>
+Comprar
+</button>
+
+</div>
+
+<div class="producto">
+
+<img src="https://picsum.photos/302/300">
+
+<h2>Curso JavaScript</h2>
+
+<p>$30</p>
+
+<button>
+Comprar
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTADOR -->
+
+<section id="contador" class="contador">
+
+<h1>
+Próximo Evento Tecnológico
+</h1>
+
+<div class="reloj" id="reloj">
+00 : 00 : 00
+</div>
+
+</section>
+
+<!-- REDES -->
+
+<section class="redes">
+
+<h1 class="titulo">
+Redes Sociales
+</h1>
+
+<img src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+
+<img src="https://cdn-icons-png.flaticon.com/512/733/733558.png">
+
+<img src="https://cdn-icons-png.flaticon.com/512/733/733579.png">
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>MAXCOC</h2>
+
+<p>
+Tecnología y Desarrollo Web
+</p>
+
+<br>
+
+<p>
+2026 © Todos los derechos reservados
+</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* BOTON EXPLORAR */
+
+document.getElementById("explorar").onclick=function(){
+
+window.scrollTo({
+top:700,
+behavior:"smooth"
+});
+
+}
+
+/* CONTADOR */
+
+function actualizarReloj(){
+
+let fechaEvento=new Date("Dec 31, 2026 23:59:59").getTime();
+
+let ahora=new Date().getTime();
+
+let diferencia=fechaEvento-ahora;
+
+let dias=Math.floor(diferencia/(1000*60*60*24));
+
+let horas=Math.floor((diferencia%(1000*60*60*24))/(1000*60*60));
+
+let minutos=Math.floor((diferencia%(1000*60*60))/(1000*60));
+
+let segundos=Math.floor((diferencia%(1000*60))/1000);
+
+document.getElementById("reloj").innerHTML=
+dias+"d : "+
+horas+"h : "+
+minutos+"m : "+
+segundos+"s";
+
+}
+
+setInterval(actualizarReloj,1000);
+
+</script>
+
+</body>
+
+</html>
